@@ -1,0 +1,180 @@
+{
+  "allies": [
+    {
+      "code": "ROKA",
+      "name": "Republic of Korea Army",
+      "relation": "동맹국",
+      "status": "유지",
+      "date": "2026. 09. 14",
+      "discord": "https://discord.gg/roka-community",
+      "group": "https://www.roblox.com/share/g/33249266",
+      "agreement": "https://docs.google.com/document/d/1-hy-uW-PxRpOByEgZJFjvPIt-XYWFrWJ_w_-WpMks9I/edit",
+      "notes": "",
+      "tours": "0",
+      "country": "KR"
+    },
+    {
+      "code": "USAC",
+      "name": "United States Army Command",
+      "relation": "동맹국",
+      "status": "유지",
+      "date": "2026. 11. 12",
+      "discord": "https://discord.gg/usacofficial",
+      "group": "https://www.roblox.com/communities/35067802/USAC-United-States-Military#!/about",
+      "agreement": "https://docs.google.com/document/d/1cR-PSlt-_1qJIUQlIwDVJHlVX1rMrVmvYAIFbMiapxw/edit",
+      "notes": "",
+      "tours": "0",
+      "country": "US"
+    },
+    {
+      "code": "EA",
+      "name": "Ejército Argentino",
+      "relation": "동맹국",
+      "status": "유지",
+      "date": "2026. 11. 12",
+      "discord": "https://discord.gg/7B4YwQpjYx",
+      "group": "https://www.roblox.com/es/communities/4948914/FARA-Fuerzas-Armadas-de-la-Rep-blica-Argentina#!/about",
+      "agreement": "https://docs.google.com/document/d/1i8E_S_uhRh8WPqZUD5EXKq2zrVHyrN6vbY_In3aB6Uk/edit",
+      "notes": "",
+      "tours": "0",
+      "country": "AR"
+    },
+    {
+      "code": "SJPS",
+      "name": "Seoul Jong-ro Police Station",
+      "relation": "동맹국",
+      "status": "유지",
+      "date": "2026. 09. 16",
+      "discord": "https://discord.gg/VmZucbJHXF",
+      "group": "https://www.roblox.com/ko/communities/33677960/Seoul-Jongno-Police-Station#!/about",
+      "agreement": "https://docs.google.com/document/d/1zrGm4S3J5vWsW4soXyXEzrZtdDfRwX3oGsaYrSWQ1I8/edit",
+      "notes": "",
+      "tours": "0",
+      "country": "KR"
+    },
+    {
+      "code": "KPRI",
+      "name": "Korea Polar Research Institute",
+      "relation": "협력국",
+      "status": "유지",
+      "date": "2026. 09. 19",
+      "discord": "https://discord.gg/ahuMwjgWAd",
+      "group": "https://www.roblox.com/ko/communities/789323519/Republic-of-Korea-in-Antarctica#!/about",
+      "agreement": "https://docs.google.com/document/d/16CdBvYfuy-BQciUegz6NbvhBJgcHQwvzp0ul5NaFDKE/edit",
+      "notes": "",
+      "tours": "0",
+      "country": "AQ"
+    },
+    {
+      "code": "FAF",
+      "name": "French Armed Forces",
+      "relation": "동맹국",
+      "status": "미확인",
+      "date": "",
+      "discord": "https://discord.gg/gD6g3QUjYb",
+      "group": "https://www.roblox.com/communities/35142780/FAF-Arm-e-de-Terre#!/about",
+      "agreement": "https://docs.google.com/document/d/14FT2uljvR96Jv16EeXgi2aVtNFhp9DEh9237rqljafg/edit?tab=t.0#heading=h.n3adb8w61r4r",
+      "notes": "",
+      "tours": "",
+      "country": "FR"
+    },
+    {
+      "code": "SBA",
+      "name": "Sharkuses British Army",
+      "relation": "동맹국",
+      "status": "유지",
+      "date": "2026. 11. 16",
+      "discord": "https://discord.gg/rnmaYnxKV2",
+      "group": "https://www.roblox.com/communities/16039840/SBA-Sharkuses-British-Army",
+      "agreement": "https://docs.google.com/document/d/1QlXCYYcsjqz2bVpxevM0Nr0Di3WXAtNN3Ga_ht1HL3Q/edit",
+      "notes": "",
+      "tours": "",
+      "country": "GB"
+    }
+  ],
+  "agreements": [
+    {
+      "title": "KATC × ROKA",
+      "name": "Republic of Korea Army",
+      "url": "https://docs.google.com/document/d/1-hy-uW-PxRpOByEgZJFjvPIt-XYWFrWJ_w_-WpMks9I/edit",
+      "discord": "https://discord.gg/roka-community",
+      "group": "https://www.roblox.com/share/g/33249266",
+      "note": "공개 협정문"
+    },
+    {
+      "title": "KATC × USAC",
+      "name": "United States Army Command",
+      "url": "https://docs.google.com/document/d/1cR-PSlt-_1qJIUQlIwDVJHlVX1rMrVmvYAIFbMiapxw/edit",
+      "discord": "https://discord.gg/usacofficial",
+      "group": "https://www.roblox.com/communities/35067802/USAC-United-States-Military#!/about",
+      "note": "공개 협정문"
+    },
+    {
+      "title": "KATC × EA",
+      "name": "Ejército Argentino",
+      "url": "https://docs.google.com/document/d/1i8E_S_uhRh8WPqZUD5EXKq2zrVHyrN6vbY_In3aB6Uk/edit",
+      "discord": "https://discord.gg/7B4YwQpjYx",
+      "group": "https://www.roblox.com/es/communities/4948914/FARA-Fuerzas-Armadas-de-la-Rep-blica-Argentina#!/about",
+      "note": "공개 협정문"
+    },
+    {
+      "title": "KATC × SJPS",
+      "name": "Seoul Jong-ro Police Station",
+      "url": "https://docs.google.com/document/d/1zrGm4S3J5vWsW4soXyXEzrZtdDfRwX3oGsaYrSWQ1I8/edit",
+      "discord": "https://discord.gg/VmZucbJHXF",
+      "group": "https://www.roblox.com/ko/communities/33677960/Seoul-Jongno-Police-Station#!/about",
+      "note": "공개 협정문"
+    },
+    {
+      "title": "KATC × KPRI",
+      "name": "Korea Polar Research Institute",
+      "url": "https://docs.google.com/document/d/16CdBvYfuy-BQciUegz6NbvhBJgcHQwvzp0ul5NaFDKE/edit",
+      "discord": "https://discord.gg/ahuMwjgWAd",
+      "group": "https://www.roblox.com/ko/communities/789323519/Republic-of-Korea-in-Antarctica#!/about",
+      "note": "공개 협정문"
+    },
+    {
+      "title": "KATC × FAF",
+      "name": "French Armed Forces",
+      "url": "https://docs.google.com/document/d/14FT2uljvR96Jv16EeXgi2aVtNFhp9DEh9237rqljafg/edit?tab=t.0#heading=h.n3adb8w61r4r",
+      "discord": "https://discord.gg/gD6g3QUjYb",
+      "group": "https://www.roblox.com/communities/35142780/FAF-Arm-e-de-Terre#!/about",
+      "note": "현황표 미등재 · 현재 관계 미확인"
+    },
+    {
+      "title": "KATC × SBA",
+      "name": "Sharkuses British Army",
+      "url": "https://docs.google.com/document/d/1QlXCYYcsjqz2bVpxevM0Nr0Di3WXAtNN3Ga_ht1HL3Q/edit",
+      "discord": "https://discord.gg/rnmaYnxKV2",
+      "group": "https://www.roblox.com/communities/16039840/SBA-Sharkuses-British-Army",
+      "note": "공개 협정문"
+    }
+  ],
+  "hall": [],
+  "gallery": [],
+  "history": [],
+  "tours": [
+    {
+      "date": "2026. 11. 21",
+      "title": "Seoul Jong-ro Police Station 방문 투어",
+      "status": "예정 · 공식 인정 미확인",
+      "note": "원본 투어 기록에 예정으로 등재되어 있으며 완료 여부는 확인되지 않았습니다."
+    }
+  ],
+  "updated": "2026-11-30",
+  "public_leadership": [
+    {
+      "role": "외무부장",
+      "name": "Britziner"
+    },
+    {
+      "role": "외무차장",
+      "name": "hygrcjki"
+    },
+    {
+      "role": "외무비서관",
+      "name": "fjdsnigwenginr"
+    }
+  ],
+  "version": 1
+}

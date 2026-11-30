@@ -1,0 +1,87 @@
+// Cloudflare Pages server-only API. Legacy Supabase anon and service_role keys are required.
+const APP='fad';
+const enc=new TextEncoder();
+const hex=a=>Array.from(new Uint8Array(a),x=>x.toString(16).padStart(2,'0')).join('');
+const random=()=>hex(crypto.getRandomValues(new Uint8Array(32)));
+const sha=async s=>hex(await crypto.subtle.digest('SHA-256',enc.encode(s)));
+const eq=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.length===b.length&&[...a].reduce((n,c,i)=>n|(c.charCodeAt(0)^b.charCodeAt(i)),0)===0;
+const cookieName='__Host-portal-session';
+const cookie=(v,age=28800)=>`${cookieName}=${v}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${age}`;
+const baseHeaders={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY'};
+const reply=(v,status=200,headers={})=>new Response(JSON.stringify(v),{status,headers:{...baseHeaders,'Content-Type':'application/json; charset=utf-8',...headers}});
+function fail(status,message){throw Object.assign(new Error(message),{status})}
+const validName=n=>typeof n==='string'&&/^[a-z0-9_.-]{3,80}$/.test(n);
+const validPassword=p=>typeof p==='string'&&p.length>=12&&p.length<=512;
+const email=n=>n+'@accounts.example.com';
+const str=(v,max=3000)=>String(v??'').trim().slice(0,max);
+const q=encodeURIComponent;
+const roles=['외무부장','외무차장','외무비서관'];
+const fields={public_leadership:'name',allies:'code name relation status date discord group agreement tours notes country',agreements:'title name url discord group note',hall:'role name term note',gallery:'title date url note',history:'title date url note',tours:'title date status note'};
+const required={public_leadership:[],allies:['code','name','relation','status'],agreements:['title','name','url'],hall:['role','name'],gallery:['title','url'],history:['title'],tours:['title']};
+const fileTypes={'pdf':'application/pdf','docx':'application/vnd.openxmlformats-officedocument.wordprocessingml.document','png':'image/png','jpg':'image/jpeg','jpeg':'image/jpeg','txt':'text/plain'};
+export async function onRequest({request,env}){
+ const url=new URL(request.url),path=url.pathname.replace(/^\/api\//,'').replace(/\/$/,''),post=request.method==='POST';
+ if(!env.SUPABASE_URL||!env.SUPABASE_ANON_KEY||!env.SUPABASE_SERVICE_ROLE_KEY)return reply({error:'서버 환경변수가 설정되지 않았습니다.'},503);
+ const base=env.SUPABASE_URL.replace(/\/$/,'');
+ if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(base))return reply({error:'SUPABASE_URL 설정 오류'},503);
+ const key=env.SUPABASE_SERVICE_ROLE_KEY,anon=env.SUPABASE_ANON_KEY;
+ async function remote(p,{method='GET',body,headers={},auth=key,raw=false}={}){
+  const isRaw=body instanceof ArrayBuffer||body instanceof Blob;
+  const res=await fetch(base+p,{method,headers:{apikey:auth,Authorization:'Bearer '+auth,...(body!==undefined?{'Content-Type':isRaw?'application/octet-stream':'application/json'}:{}),...headers},...(body!==undefined?{body:isRaw?body:JSON.stringify(body)}:{})});
+  if(!res.ok){if(p.startsWith('/auth/v1/token'))fail(res.status===429?429:401,res.status===429?'로그인 시도 횟수를 초과했습니다.':'아이디 또는 비밀번호가 올바르지 않습니다.');console.warn('Upstream',res.status,p.split('?')[0]);fail(res.status===409?409:503,res.status===409?'이미 존재하는 항목입니다.':'저장소 연결에 실패했습니다. 설정을 확인하세요.');}
+  if(raw)return res;const t=await res.text();return t?JSON.parse(t):null;
+ }
+ const db=(table,query='',opts={})=>remote('/rest/v1/'+table+(query?'?'+query:''),opts);
+ const add=(table,body)=>db(table,'',{method:'POST',body,headers:{Prefer:'return=representation'}});
+ const patch=(table,query,body)=>db(table,query,{method:'PATCH',body,headers:{Prefer:'return=representation'}});
+ const remove=(table,query)=>db(table,query,{method:'DELETE'});
+ const audit=(actor,action,target='')=>add('portal_audit',{actor,action,target});
+ const profile=async name=>(await db('portal_profiles','username=eq.'+q(name)+'&limit=1'))[0];
+ const token=request.headers.get('Cookie')?.split(';').map(x=>x.trim()).find(x=>x.startsWith(cookieName+'='))?.split('=')[1]||'';
+ async function session(){if(!/^[0-9a-f]{64}$/.test(token))return null;const h=await sha(token);const s=(await db('portal_sessions','token=eq.'+h+'&expires=gt.'+q(new Date().toISOString())+'&limit=1'))[0];if(!s)return null;const p=(await db('portal_profiles','id=eq.'+q(s.user_id)+'&enabled=eq.true&limit=1'))[0];return p?{...p,csrf:s.csrf,token:h,owner:p.role==='owner'}:null}
+ const authRequired=async()=>{const s=await session();if(!s||post&&!eq(request.headers.get('X-CSRF-Token'),s.csrf))fail(403,'인증 또는 접근 권한이 필요합니다.');return s};
+ const loginInfo=s=>s?{user:s.username,owner:s.owner??s.role==='owner',role:s.role,clearance:s.clearance,csrf:s.csrf}:{user:null};
+ const owner=s=>{if(!s.owner)fail(403,'최고관리자 권한이 필요합니다.')};
+ const revoke=id=>remove('portal_sessions','user_id=eq.'+q(id));
+ async function accounts(){return {accounts:(await db('portal_profiles','select=username,enabled,role,clearance&order=username.asc'))}}
+ async function content(){const c=(await db('portal_content','id=eq.1&limit=1'))[0];if(!c)fail(503,'초기 데이터베이스 설정이 필요합니다.');const d=c.data;const safe={};for(const k of Object.keys(fields)){safe[k]=Array.isArray(d[k])?d[k]:[]}safe.public_leadership=roles.map(role=>({role,name:str(safe.public_leadership.find(x=>x.role===role)?.name,80)}));safe.updated=str(d.updated,30);safe.version=c.version;return safe}
+ try{
+  if(!['GET','POST'].includes(request.method))fail(405,'허용되지 않은 요청입니다.');
+  if(post&&(request.headers.get('Origin')!==url.origin||request.headers.get('X-FAD-Request')!=='1'))fail(403,'허용되지 않은 요청입니다.');
+  const upload=path==='documents/upload';let body={};
+  if(post&&!upload){if(!request.headers.get('Content-Type')?.startsWith('application/json'))fail(400,'잘못된 요청 형식입니다.');const raw=await request.text();if(raw.length>65536)fail(413,'요청 크기 제한을 초과했습니다.');try{body=JSON.parse(raw)}catch{fail(400,'잘못된 요청입니다.')}if(!body||typeof body!=='object'||Array.isArray(body))fail(400,'잘못된 요청입니다.');}
+  if(path==='health'&&!post)return reply({ok:true});
+  if(path==='data'&&!post&&APP==='fad')return reply(await content());
+  if(path==='session'&&!post)return reply(loginInfo(await session()));
+  if(path==='login'&&post){const name=str(body.username,80).toLowerCase();if(!validName(name)||typeof body.password!=='string'||body.password.length>512)fail(401,'아이디 또는 비밀번호가 올바르지 않습니다.');
+   const allowed=await remote('/rest/v1/rpc/portal_login_attempt',{method:'POST',body:{p_key:await sha((request.headers.get('CF-Connecting-IP')||'unknown')+'|'+name)}});if(!allowed)fail(429,'로그인 시도 횟수를 초과했습니다.');
+   const a=await remote('/auth/v1/token?grant_type=password',{method:'POST',auth:anon,body:{email:email(name),password:body.password}});const p=await profile(name);if(!p||!p.enabled||p.id!==a.user?.id)fail(403,'활성 계정이 아닙니다.');const raw=random(),csrf=random();await remove('portal_sessions','expires=lt.'+q(new Date().toISOString()));await add('portal_sessions',{token:await sha(raw),user_id:p.id,csrf,expires:new Date(Date.now()+28800000).toISOString()});await audit(name,'login');return reply(loginInfo({...p,csrf}),200,{'Set-Cookie':cookie(raw)});
+  }
+  const s=await authRequired();
+  if(path==='logout'&&post){await remove('portal_sessions','token=eq.'+s.token);return reply({ok:true},200,{'Set-Cookie':cookie('',0)})}
+  if(path==='password'&&post){if(!validPassword(body.password)||typeof body.current!=='string'||body.current.length>512)fail(400,'새 비밀번호는 12자 이상이어야 합니다.');await remote('/auth/v1/token?grant_type=password',{method:'POST',auth:anon,body:{email:email(s.username),password:body.current}});await remote('/auth/v1/admin/users/'+s.id,{method:'PUT',body:{password:body.password}});await revoke(s.id);await audit(s.username,'change password');return reply({ok:true},200,{'Set-Cookie':cookie('',0)})}
+  if(path==='accounts'){
+   owner(s);if(!post)return reply(await accounts());const name=str(body.username,80).toLowerCase(),action=body.action;if(!validName(name)||name==='admin')fail(400,'유효한 아이디를 입력하세요. admin 계정은 보호됩니다.');const p=await profile(name);
+   const role=APP==='fad'?'editor':body.role==='manager'?'manager':'member';const clearance=APP==='fad'?1:Number(body.clearance||1);if(!Number.isInteger(clearance)||clearance<1||clearance>3)fail(400,'보안 등급을 확인하세요.');
+   if(action==='create'){if(p)fail(409,'이미 존재하는 아이디입니다.');if(!validPassword(body.password))fail(400,'새 비밀번호는 12자 이상이어야 합니다.');const u=await remote('/auth/v1/admin/users',{method:'POST',body:{email:email(name),password:body.password,email_confirm:true}});const id=u.id||u.user?.id;try{await add('portal_profiles',{id,username:name,role,clearance,enabled:true})}catch(e){if(id)await remote('/auth/v1/admin/users/'+id,{method:'DELETE'}).catch(()=>{});throw e}}
+   else{if(!p||p.role==='owner')fail(404,'계정을 찾을 수 없습니다.');if(action==='reset'){if(!validPassword(body.password))fail(400,'새 비밀번호는 12자 이상이어야 합니다.');await remote('/auth/v1/admin/users/'+p.id,{method:'PUT',body:{password:body.password}})}else if(action==='disable'||action==='enable')await patch('portal_profiles','id=eq.'+p.id,{enabled:action==='enable'});else if(action==='permissions'&&APP==='nis')await patch('portal_profiles','id=eq.'+p.id,{role,clearance});else if(action==='delete'){await patch('portal_profiles','id=eq.'+p.id,{enabled:false});await revoke(p.id);await remote('/auth/v1/admin/users/'+p.id,{method:'DELETE'});}else fail(400,'잘못된 요청입니다.');await revoke(p.id)}
+   await audit(s.username,'account '+action,name);return reply(await accounts());
+  }
+  if(path==='record'&&post&&APP==='fad'){
+   if(!['owner','editor'].includes(s.role))fail(403,'편집 권한이 필요합니다.');const typ=body.type,i=body.index,rec=body.record;if(!Object.hasOwn(fields,typ)||!Number.isInteger(i))fail(400,'잘못된 항목입니다.');const d=await content();if(body.version!==d.version)fail(409,'다른 관리자가 수정했습니다. 새로고침하세요.');const rows=d[typ];if(i<-1||i>=rows.length||(rec===null&&i<0)||(typ==='public_leadership'&&(i<0||rec===null)))fail(400,'잘못된 기록 번호입니다.');
+   if(rec===null)rows.splice(i,1);else{if(!rec||typeof rec!=='object'||Array.isArray(rec))fail(400,'잘못된 기록입니다.');let out=Object.fromEntries(fields[typ].split(' ').map(k=>[k,str(rec[k])]));if(typ==='public_leadership')out={role:roles[i],name:str(out.name,80)};if(required[typ].some(k=>!out[k]))fail(400,'필수 항목을 입력하세요.');for(const k of ['url','discord','group','agreement'])if(out[k]){try{const u=new URL(out[k]);if(u.protocol!=='https:'||u.username||u.password)throw Error()}catch{fail(400,'유효한 HTTPS URL을 입력하세요.')}}if(typ==='allies'&&out.tours&&!/^\d+$/.test(out.tours))fail(400,'투어 횟수는 0 이상의 정수여야 합니다.');if(i===-1)rows.push(out);else rows[i]=out}
+   const previous=d.version;d.version++;d.updated=new Date().toISOString().slice(0,10);const updated=await patch('portal_content','id=eq.1&version=eq.'+previous,{version:d.version,data:d});if(!updated.length)fail(409,'다른 관리자가 수정했습니다. 새로고침하세요.');await audit(s.username,'record '+typ,String(i));return reply(d);
+  }
+  if(APP==='nis'){
+   const canWrite=['owner','manager'].includes(s.role);const max=s.owner?4:s.clearance;
+   if(path==='documents'&&!post)return reply({documents:await db('portal_documents','select=id,title,description,level,filename,size,created_by,created_at&level=lte.'+max+'&order=created_at.desc')});
+   if(path==='audit'&&!post){owner(s);return reply({events:await db('portal_audit','select=actor,action,target,created_at&order=id.desc&limit=200')})}
+   if(upload&&post){if(!canWrite)fail(403,'등록 권한이 필요합니다.');if(Number(request.headers.get('Content-Length')||0)>11000000)fail(413,'10MB 이하의 파일만 등록할 수 있습니다.');const form=await request.formData();const file=form.get('file'),title=str(form.get('title'),200),description=str(form.get('description'),2000),level=Number(form.get('level'));if(!title||!Number.isInteger(level)||level<1||level>max||!(file instanceof File)||file.size<1||file.size>10485760)fail(400,'제목, 파일 및 보안 등급을 확인하세요.');const ext=file.name.split('.').pop().toLowerCase(),mime=fileTypes[ext];if(!mime)fail(400,'지원하지 않는 파일 형식입니다.');const id=crypto.randomUUID(),object_path=id+'.'+ext;const bytes=await file.arrayBuffer();await remote('/storage/v1/object/portal-private/'+object_path,{method:'POST',body:bytes,headers:{'Content-Type':mime,'x-upsert':'false'}});try{await add('portal_documents',{id,title,description,level,filename:str(file.name,200),mime,size:file.size,object_path,created_by:s.username})}catch(e){await remote('/storage/v1/object/portal-private',{method:'DELETE',body:{prefixes:[object_path]}}).catch(()=>{});throw e}await audit(s.username,'upload document',id);return reply({ok:true})}
+   if(path.startsWith('documents/')){const id=path.split('/')[1];if(!/^[0-9a-f-]{36}$/.test(id))fail(404,'문서를 찾을 수 없습니다.');const doc=(await db('portal_documents','id=eq.'+id+'&level=lte.'+max+'&limit=1'))[0];if(!doc)fail(404,'문서를 찾을 수 없거나 열람 권한이 없습니다.');if(!post&&path===`documents/${id}/download`){const result=await remote('/storage/v1/object/authenticated/portal-private/'+q(doc.object_path),{raw:true});await audit(s.username,'download document',id);return new Response(result.body,{headers:{...baseHeaders,'Content-Type':'application/octet-stream','Content-Disposition':"attachment; filename*=UTF-8''"+encodeURIComponent(doc.filename).replace(/['()*]/g,c=>'%'+c.charCodeAt(0).toString(16))}})}
+    if(post&&path===`documents/${id}/edit`){if(!canWrite)fail(403,'수정 권한이 필요합니다.');const title=str(body.title,200),level=Number(body.level);if(!title||!Number.isInteger(level)||level<1||level>max)fail(400,'제목과 등급을 확인하세요.');await patch('portal_documents','id=eq.'+id,{title,description:str(body.description,2000),level});await audit(s.username,'edit document',id);return reply({ok:true})}
+    if(post&&path===`documents/${id}/delete`){if(!canWrite)fail(403,'삭제 권한이 필요합니다.');await remote('/storage/v1/object/portal-private',{method:'DELETE',body:{prefixes:[doc.object_path]}});await remove('portal_documents','id=eq.'+id);await audit(s.username,'delete document',id);return reply({ok:true})}
+   }
+  }
+  fail(404,'페이지를 찾을 수 없습니다.');
+ }catch(e){if(!e.status)console.error('Portal API failed',e.name);return reply({error:e.status?e.message:'일시적인 서버 오류입니다.'},e.status||500)}
+}
