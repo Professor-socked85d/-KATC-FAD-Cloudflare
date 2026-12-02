@@ -10,7 +10,8 @@
       "group": "https://www.roblox.com/share/g/33249266",
       "agreement": "https://docs.google.com/document/d/1-hy-uW-PxRpOByEgZJFjvPIt-XYWFrWJ_w_-WpMks9I/edit",
       "notes": "",
-      "tours": "0"
+      "tours": "0",
+      "country": "KR"
     },
     {
       "code": "USAC",
@@ -22,7 +23,8 @@
       "group": "https://www.roblox.com/communities/35067802/USAC-United-States-Military#!/about",
       "agreement": "https://docs.google.com/document/d/1cR-PSlt-_1qJIUQlIwDVJHlVX1rMrVmvYAIFbMiapxw/edit",
       "notes": "",
-      "tours": "0"
+      "tours": "0",
+      "country": "US"
     },
     {
       "code": "EA",
@@ -34,7 +36,8 @@
       "group": "https://www.roblox.com/es/communities/4948914/FARA-Fuerzas-Armadas-de-la-Rep-blica-Argentina#!/about",
       "agreement": "https://docs.google.com/document/d/1i8E_S_uhRh8WPqZUD5EXKq2zrVHyrN6vbY_In3aB6Uk/edit",
       "notes": "",
-      "tours": "0"
+      "tours": "0",
+      "country": "AR"
     },
     {
       "code": "SJPS",
@@ -46,7 +49,8 @@
       "group": "https://www.roblox.com/ko/communities/33677960/Seoul-Jongno-Police-Station#!/about",
       "agreement": "https://docs.google.com/document/d/1zrGm4S3J5vWsW4soXyXEzrZtdDfRwX3oGsaYrSWQ1I8/edit",
       "notes": "",
-      "tours": "0"
+      "tours": "0",
+      "country": "KR"
     },
     {
       "code": "KPRI",
@@ -58,7 +62,8 @@
       "group": "https://www.roblox.com/ko/communities/789323519/Republic-of-Korea-in-Antarctica#!/about",
       "agreement": "https://docs.google.com/document/d/16CdBvYfuy-BQciUegz6NbvhBJgcHQwvzp0ul5NaFDKE/edit",
       "notes": "",
-      "tours": "0"
+      "tours": "0",
+      "country": "AQ"
     },
     {
       "code": "FAF",
@@ -70,7 +75,8 @@
       "group": "https://www.roblox.com/communities/35142780/FAF-Arm-e-de-Terre#!/about",
       "agreement": "https://docs.google.com/document/d/14FT2uljvR96Jv16EeXgi2aVtNFhp9DEh9237rqljafg/edit?tab=t.0#heading=h.n3adb8w61r4r",
       "notes": "",
-      "tours": ""
+      "tours": "",
+      "country": "FR"
     },
     {
       "code": "SBA",
@@ -82,7 +88,8 @@
       "group": "https://www.roblox.com/communities/16039840/SBA-Sharkuses-British-Army",
       "agreement": "https://docs.google.com/document/d/1QlXCYYcsjqz2bVpxevM0Nr0Di3WXAtNN3Ga_ht1HL3Q/edit",
       "notes": "",
-      "tours": ""
+      "tours": "",
+      "country": "GB"
     }
   ],
   "agreements": [
@@ -168,5 +175,6 @@
       "role": "외무비서관",
       "name": "fjdsnigwenginr"
     }
-  ]
+  ],
+  "version": 1
 }
