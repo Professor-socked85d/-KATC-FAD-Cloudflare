@@ -90,24 +90,6 @@
     "kind": "department"
   },
   {
-    "code": "swc-7",
-    "name": "제7공수특전여단",
-    "parent": "swc",
-    "kind": "department"
-  },
-  {
-    "code": "swc-31",
-    "name": "제31특전대대",
-    "parent": "swc-7",
-    "kind": "department"
-  },
-  {
-    "code": "swc-31-1",
-    "name": "제1지역대",
-    "parent": "swc-31",
-    "kind": "department"
-  },
-  {
     "code": "fad-command",
     "name": "외무부 수뇌부",
     "parent": "fad",
