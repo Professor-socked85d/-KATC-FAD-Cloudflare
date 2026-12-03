@@ -1,1 +1,266 @@
-[{"code":"hq","name":"육군본부","parent":null,"kind":"unit","introduction":"육군의 정책, 작전, 인사, 군수, 교육훈련을 총괄하며 전군의 지휘 및 행정을 조정하는 최고 지휘 조직입니다."},{"code":"fad","name":"외무부","parent":null,"kind":"unit","introduction":"대외 협력, 교류, 동맹·협력 단체 관리와 공식 활동 기록을 담당하는 부서입니다."},{"code":"mp","name":"군사경찰실","parent":null,"kind":"unit","introduction":"군 기강 확립, 질서 유지, 경호·경비, 교통 통제, 범죄 예방 및 수사 기능을 담당합니다."},{"code":"swc","name":"육군특수전사령부","parent":null,"kind":"unit","introduction":"특수작전 수행과 특수정찰, 대테러 및 고강도 교육훈련을 담당하는 특수전 부대입니다."},{"code":"3id","name":"제3보병사단","parent":null,"kind":"unit","introduction":"전방 지역 방어와 전투준비태세 유지를 담당하는 보병 전투부대입니다."},{"code":"1ab","name":"제1기갑여단","parent":null,"kind":"unit","introduction":"전차와 기계화보병 전력을 운용하며 신속 기동과 화력 중심 작전을 수행하는 기갑 부대입니다."},{"code":"hq-inspect","name":"감찰실","parent":"hq","kind":"department"},{"code":"hq-hr","name":"인사참모부","parent":"hq","kind":"department"},{"code":"hq-legal","name":"법무실","parent":"hq","kind":"department"},{"code":"swc-707","name":"제707특수임무단","parent":"swc","kind":"department"},{"code":"swc-707-hr","name":"제707특수임무단 인사과","parent":"swc-707","kind":"department"},{"code":"swc-707-ops","name":"제707특수임무단 작전과","parent":"swc-707","kind":"department"},{"code":"swc-707-alpha","name":"제707특수임무단 알파팀","parent":"swc-707","kind":"department"},{"code":"swc-707-bravo","name":"제707특수임무단 브라보팀","parent":"swc-707","kind":"department"},{"code":"swc-707-charlie","name":"제707특수임무단 찰리팀","parent":"swc-707","kind":"department"},{"code":"swc-7","name":"제7공수특전여단","parent":"swc","kind":"department"},{"code":"swc-31","name":"제31특전대대","parent":"swc-7","kind":"department"},{"code":"swc-31-1","name":"제1지역대","parent":"swc-31","kind":"department"},{"code":"fad-command","name":"외무부 수뇌부","parent":"fad","kind":"department"},{"code":"fad-embassy","name":"대사관","parent":"fad-command","kind":"department"},{"code":"mp-hq","name":"군사경찰 본부","parent":"mp","kind":"department"},{"code":"mp-1","name":"군사경찰 1대대","parent":"mp","kind":"department"},{"code":"mp-1-1","name":"제1중대","parent":"mp-1","kind":"department"},{"code":"mp-1-2","name":"제2중대","parent":"mp-1","kind":"department"},{"code":"mp-invest","name":"수사과","parent":"mp","kind":"department"},{"code":"mp-invest-central","name":"중앙수사대","parent":"mp-invest","kind":"department"},{"code":"mp-invest-cyber","name":"사이버 수사과","parent":"mp-invest","kind":"department"},{"code":"mp-invest-plan","name":"수사 기획과","parent":"mp-invest","kind":"department"},{"code":"mp-invest-guide","name":"수사 지도과","parent":"mp-invest","kind":"department"},{"code":"mp-special","name":"군사경찰 특수임무대대","parent":"mp","kind":"department"},{"code":"mp-special-1","name":"제1특수임무대대","parent":"mp-special","kind":"department"},{"code":"mp-special-co1","name":"제1중대","parent":"mp-special-1","kind":"department"},{"code":"mp-special-co2","name":"제2중대","parent":"mp-special-1","kind":"department"},{"code":"mp-hr","name":"인사과","parent":"mp","kind":"department"},{"code":"1ab-19","name":"제19전차대대","parent":"1ab","kind":"department"},{"code":"1ab-19-1","name":"1중대","parent":"1ab-19","kind":"department"},{"code":"1ab-19-2","name":"2중대","parent":"1ab-19","kind":"department"},{"code":"1ab-105","name":"제105기계화보병대대","parent":"1ab","kind":"department"},{"code":"1ab-105-3","name":"3중대","parent":"1ab-105","kind":"department"},{"code":"1ab-105-4","name":"4중대","parent":"1ab-105","kind":"department"},{"code":"3id-18","name":"제18보병여단","parent":"3id","kind":"department"},{"code":"3id-18-1","name":"제1백골대대 \"진백골\"","parent":"3id-18","kind":"department"},{"code":"3id-18-2","name":"제2백골대대 \"아리랑\"","parent":"3id-18","kind":"department"},{"code":"3id-18-1-hr","name":"인사과","parent":"3id-18-1","kind":"department"},{"code":"3id-18-2-hr","name":"인사과","parent":"3id-18-2","kind":"department"}]
+[
+  {
+    "code": "hq",
+    "name": "육군본부",
+    "parent": "mnd",
+    "kind": "unit"
+  },
+  {
+    "code": "fad",
+    "name": "외무부",
+    "parent": "hq",
+    "kind": "unit"
+  },
+  {
+    "code": "mp",
+    "name": "군사경찰실",
+    "parent": "hq",
+    "kind": "unit"
+  },
+  {
+    "code": "3id",
+    "name": "제3보병사단",
+    "parent": "5corps",
+    "kind": "unit"
+  },
+  {
+    "code": "1ab",
+    "name": "제1기갑여단",
+    "parent": "5corps",
+    "kind": "unit"
+  },
+  {
+    "code": "hq-inspect",
+    "name": "감찰실",
+    "parent": "hq",
+    "kind": "department"
+  },
+  {
+    "code": "hq-hr",
+    "name": "인사참모부",
+    "parent": "hq",
+    "kind": "department"
+  },
+  {
+    "code": "hq-legal",
+    "name": "법무실",
+    "parent": "hq",
+    "kind": "department"
+  },
+  {
+    "code": "swc-707",
+    "name": "제707특수임무단",
+    "parent": "hq",
+    "kind": "unit"
+  },
+  {
+    "code": "swc-707-hr",
+    "name": "제707특수임무단 인사과",
+    "parent": "swc-707",
+    "kind": "department"
+  },
+  {
+    "code": "swc-707-ops",
+    "name": "제707특수임무단 작전과",
+    "parent": "swc-707",
+    "kind": "department"
+  },
+  {
+    "code": "swc-707-alpha",
+    "name": "제707특수임무단 알파팀",
+    "parent": "swc-707",
+    "kind": "department"
+  },
+  {
+    "code": "swc-707-bravo",
+    "name": "제707특수임무단 브라보팀",
+    "parent": "swc-707",
+    "kind": "department"
+  },
+  {
+    "code": "swc-707-charlie",
+    "name": "제707특수임무단 찰리팀",
+    "parent": "swc-707",
+    "kind": "department"
+  },
+  {
+    "code": "fad-command",
+    "name": "외무부 수뇌부",
+    "parent": "fad",
+    "kind": "department"
+  },
+  {
+    "code": "fad-embassy",
+    "name": "대사관",
+    "parent": "fad-command",
+    "kind": "department"
+  },
+  {
+    "code": "mp-1",
+    "name": "제1군사경찰대대",
+    "parent": "mp",
+    "kind": "department"
+  },
+  {
+    "code": "mp-1-1",
+    "name": "제1중대",
+    "parent": "mp-1",
+    "kind": "department"
+  },
+  {
+    "code": "mp-1-2",
+    "name": "제2중대",
+    "parent": "mp-1",
+    "kind": "department"
+  },
+  {
+    "code": "mp-invest",
+    "name": "수사과",
+    "parent": "mp-invest-central",
+    "kind": "department"
+  },
+  {
+    "code": "mp-invest-central",
+    "name": "중앙수사대",
+    "parent": "mp",
+    "kind": "department"
+  },
+  {
+    "code": "mp-invest-cyber",
+    "name": "사이버 범죄 수사과",
+    "parent": "mp-invest-central",
+    "kind": "department"
+  },
+  {
+    "code": "mp-invest-plan",
+    "name": "기획과",
+    "parent": "mp-invest-central",
+    "kind": "department"
+  },
+  {
+    "code": "mp-invest-guide",
+    "name": "수사지도과",
+    "parent": "mp-invest-central",
+    "kind": "department"
+  },
+  {
+    "code": "mp-special",
+    "name": "특수임무대대",
+    "parent": "mp",
+    "kind": "department"
+  },
+  {
+    "code": "mp-special-co1",
+    "name": "제1특수임무중대",
+    "parent": "mp-special",
+    "kind": "department"
+  },
+  {
+    "code": "mp-special-co2",
+    "name": "제2특수임무중대",
+    "parent": "mp-special",
+    "kind": "department"
+  },
+  {
+    "code": "mp-hr",
+    "name": "인사과",
+    "parent": "mp",
+    "kind": "department"
+  },
+  {
+    "code": "1ab-19",
+    "name": "제19전차대대",
+    "parent": "1ab",
+    "kind": "department"
+  },
+  {
+    "code": "1ab-19-1",
+    "name": "1중대",
+    "parent": "1ab-19",
+    "kind": "department"
+  },
+  {
+    "code": "1ab-19-2",
+    "name": "2중대",
+    "parent": "1ab-19",
+    "kind": "department"
+  },
+  {
+    "code": "1ab-105",
+    "name": "제105기계화보병대대",
+    "parent": "1ab",
+    "kind": "department"
+  },
+  {
+    "code": "1ab-105-3",
+    "name": "3중대",
+    "parent": "1ab-105",
+    "kind": "department"
+  },
+  {
+    "code": "1ab-105-4",
+    "name": "4중대",
+    "parent": "1ab-105",
+    "kind": "department"
+  },
+  {
+    "code": "3id-18",
+    "name": "제18보병여단",
+    "parent": "3id",
+    "kind": "department"
+  },
+  {
+    "code": "3id-18-1",
+    "name": "제1백골대대 \"진백골\"",
+    "parent": "3id-18",
+    "kind": "department"
+  },
+  {
+    "code": "3id-18-2",
+    "name": "제2백골대대 \"아리랑\"",
+    "parent": "3id-18",
+    "kind": "department"
+  },
+  {
+    "code": "3id-18-1-hr",
+    "name": "인사과",
+    "parent": "3id-18-1",
+    "kind": "department"
+  },
+  {
+    "code": "3id-18-2-hr",
+    "name": "인사과",
+    "parent": "3id-18-2",
+    "kind": "department"
+  },
+  {
+    "code": "president",
+    "name": "대통령실",
+    "kind": "unit",
+    "parent": null
+  },
+  {
+    "code": "mnd",
+    "name": "국방부",
+    "kind": "unit",
+    "parent": "president"
+  },
+  {
+    "code": "5corps",
+    "name": "제5군단",
+    "kind": "unit",
+    "parent": "hq"
+  },
+  {
+    "code": "helpcall",
+    "name": "헬프콜센터",
+    "kind": "unit",
+    "parent": "mnd"
+  },
+  {
+    "code": "milcourt",
+    "name": "군사법원",
+    "kind": "unit",
+    "parent": "mnd"
+  }
+]
