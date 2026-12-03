@@ -2,37 +2,31 @@
   {
     "code": "hq",
     "name": "육군본부",
-    "parent": null,
+    "parent": "mnd",
     "kind": "unit"
   },
   {
     "code": "fad",
     "name": "외무부",
-    "parent": null,
+    "parent": "hq",
     "kind": "unit"
   },
   {
     "code": "mp",
     "name": "군사경찰실",
-    "parent": null,
-    "kind": "unit"
-  },
-  {
-    "code": "swc",
-    "name": "육군특수전사령부",
-    "parent": null,
+    "parent": "hq",
     "kind": "unit"
   },
   {
     "code": "3id",
     "name": "제3보병사단",
-    "parent": null,
+    "parent": "5corps",
     "kind": "unit"
   },
   {
     "code": "1ab",
     "name": "제1기갑여단",
-    "parent": null,
+    "parent": "5corps",
     "kind": "unit"
   },
   {
@@ -56,8 +50,8 @@
   {
     "code": "swc-707",
     "name": "제707특수임무단",
-    "parent": "swc",
-    "kind": "department"
+    "parent": "hq",
+    "kind": "unit"
   },
   {
     "code": "swc-707-hr",
@@ -102,14 +96,8 @@
     "kind": "department"
   },
   {
-    "code": "mp-hq",
-    "name": "군사경찰 본부",
-    "parent": "mp",
-    "kind": "department"
-  },
-  {
     "code": "mp-1",
-    "name": "군사경찰 1대대",
+    "name": "제1군사경찰대대",
     "parent": "mp",
     "kind": "department"
   },
@@ -128,55 +116,49 @@
   {
     "code": "mp-invest",
     "name": "수사과",
-    "parent": "mp",
+    "parent": "mp-invest-central",
     "kind": "department"
   },
   {
     "code": "mp-invest-central",
     "name": "중앙수사대",
-    "parent": "mp-invest",
-    "kind": "department"
-  },
-  {
-    "code": "mp-invest-cyber",
-    "name": "사이버 수사과",
-    "parent": "mp-invest",
-    "kind": "department"
-  },
-  {
-    "code": "mp-invest-plan",
-    "name": "수사 기획과",
-    "parent": "mp-invest",
-    "kind": "department"
-  },
-  {
-    "code": "mp-invest-guide",
-    "name": "수사 지도과",
-    "parent": "mp-invest",
-    "kind": "department"
-  },
-  {
-    "code": "mp-special",
-    "name": "군사경찰 특수임무대대",
     "parent": "mp",
     "kind": "department"
   },
   {
-    "code": "mp-special-1",
-    "name": "제1특수임무대대",
-    "parent": "mp-special",
+    "code": "mp-invest-cyber",
+    "name": "사이버 범죄 수사과",
+    "parent": "mp-invest-central",
+    "kind": "department"
+  },
+  {
+    "code": "mp-invest-plan",
+    "name": "기획과",
+    "parent": "mp-invest-central",
+    "kind": "department"
+  },
+  {
+    "code": "mp-invest-guide",
+    "name": "수사지도과",
+    "parent": "mp-invest-central",
+    "kind": "department"
+  },
+  {
+    "code": "mp-special",
+    "name": "특수임무대대",
+    "parent": "mp",
     "kind": "department"
   },
   {
     "code": "mp-special-co1",
-    "name": "제1중대",
-    "parent": "mp-special-1",
+    "name": "제1특수임무중대",
+    "parent": "mp-special",
     "kind": "department"
   },
   {
     "code": "mp-special-co2",
-    "name": "제2중대",
-    "parent": "mp-special-1",
+    "name": "제2특수임무중대",
+    "parent": "mp-special",
     "kind": "department"
   },
   {
@@ -250,5 +232,35 @@
     "name": "인사과",
     "parent": "3id-18-2",
     "kind": "department"
+  },
+  {
+    "code": "president",
+    "name": "대통령실",
+    "kind": "unit",
+    "parent": null
+  },
+  {
+    "code": "mnd",
+    "name": "국방부",
+    "kind": "unit",
+    "parent": "president"
+  },
+  {
+    "code": "5corps",
+    "name": "제5군단",
+    "kind": "unit",
+    "parent": "hq"
+  },
+  {
+    "code": "helpcall",
+    "name": "헬프콜센터",
+    "kind": "unit",
+    "parent": "mnd"
+  },
+  {
+    "code": "milcourt",
+    "name": "군사법원",
+    "kind": "unit",
+    "parent": "mnd"
   }
 ]

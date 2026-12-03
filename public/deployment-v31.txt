@@ -1,0 +1,1 @@
+KATC v31 | Upload contents directly into existing public/ folder. Keep API and database unchanged. Public petitions /petitions.html; public ticket intake /helpcall.html#submit; private work tickets /intranet.html?ticketView=mine#tickets or staff. Existing approval policy retained. No live DB test performed.

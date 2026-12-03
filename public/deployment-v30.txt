@@ -1,0 +1,2 @@
+KATC v30 | Upload ZIP contents directly into existing public/ folder. Keep existing functions/API, database and environment settings unchanged.
+Includes v29 unit routing/introductions/normalized chart plus static honors fallback and restored FAD images and credits.
