@@ -1,1 +1,0 @@
-(()=>{const map={"hq": "army-hq.html", "mp": "military-police.html", "swc": "special-warfare.html", "3id": "3rd-infantry.html", "1ab": "1st-armored.html"};const c=new URLSearchParams(location.search).get("unit");if(c&&Object.hasOwn(map,c))location.replace("/"+map[c]+(location.hash||"#about"));else if(c==="fad")location.replace("/fad.html#about")})();

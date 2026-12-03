@@ -175,13 +175,13 @@
   },
   {
     "code": "1ab-19-1",
-    "name": "1중대",
+    "name": "제1중대",
     "parent": "1ab-19",
     "kind": "department"
   },
   {
     "code": "1ab-19-2",
-    "name": "2중대",
+    "name": "제2중대",
     "parent": "1ab-19",
     "kind": "department"
   },
@@ -193,13 +193,13 @@
   },
   {
     "code": "1ab-105-3",
-    "name": "3중대",
+    "name": "제3중대",
     "parent": "1ab-105",
     "kind": "department"
   },
   {
     "code": "1ab-105-4",
-    "name": "4중대",
+    "name": "제4중대",
     "parent": "1ab-105",
     "kind": "department"
   },

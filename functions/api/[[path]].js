@@ -56,7 +56,20 @@ export async function onRequest({request,env}){
  const flowRedirect=(path,cookieValue)=>new Response(null,{status:303,headers:{...baseHeaders,Location:path,...(cookieValue?{'Set-Cookie':cookieValue}:{})}});
  function requireRoblox(){if(!ready)fail(503,'Roblox 인증 또는 그룹 조회 설정이 아직 완료되지 않았습니다. 관리자에게 문의하세요.');}
  function authError(code,status=503){throw Object.assign(new Error('Roblox 인증을 완료하지 못했습니다.'),{status,authCode:code});}
- async function robloxJSON(endpoint,options,stage='group'){let r;try{r=await fetch(endpoint,{...options,redirect:'error',signal:AbortSignal.timeout(10000)});}catch{authError(stage+'_network')}if(!r.ok){console.warn('Roblox upstream',stage,r.status);authError(stage+'_'+([400,401,403,404,429].includes(r.status)?r.status:'upstream'));}try{return await r.json()}catch{authError(stage+'_response')}}
+ async function robloxJSON(endpoint,options,stage='group'){
+  const upstream=new URL(endpoint);
+  if(upstream.origin!=='https://apis.roblox.com')authError(stage+'_endpoint');
+  let r;const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),20000);
+  try{
+   // Older Workers compatibility dates reject redirect:'error' before sending a request.
+   // Inspect the response ourselves, never forwarding credentials to a redirect destination.
+   r=await fetch(upstream.href,{...options,redirect:'manual',signal:controller.signal});
+   if(r.type==='opaqueredirect'||(r.status>=300&&r.status<400)){console.warn('Roblox upstream redirect',stage,r.status);authError(stage+'_redirect');}
+   if(!r.ok){console.warn('Roblox upstream HTTP',stage,r.status);authError(stage+'_'+([400,401,403,404,429].includes(r.status)?r.status:'upstream'));}
+   try{return await r.json()}catch(e){if(controller.signal.aborted)authError(stage+'_timeout');authError(stage+'_response');}
+  }catch(e){if(e.authCode)throw e;const kind=controller.signal.aborted||e.name==='TimeoutError'?'timeout':'network';console.warn('Roblox upstream transport',stage,kind);authError(stage+'_'+kind);}
+  finally{clearTimeout(timer);}
+ }
  async function isMember(id){requireRoblox();if(!/^[1-9][0-9]{0,19}$/.test(String(id)))fail(400,'Roblox 사용자 ID 오류');const endpoint=new URL('https://apis.roblox.com/cloud/v2/groups/12301322/memberships');endpoint.searchParams.set('filter',`user == 'users/${id}'`);endpoint.searchParams.set('maxPageSize','100');let count=0;while(count++<10){const r=await robloxJSON(endpoint.toString(),{headers:{'x-api-key':env.ROBLOX_GROUP_API_KEY,Accept:'application/json'}});if(!Array.isArray(r.groupMemberships)&&r.groupMemberships!==undefined)fail(503,'Roblox 그룹 응답 오류');if(r.groupMemberships?.some(m=>m.user===`users/${id}`))return true;if(!r.nextPageToken)return false;endpoint.searchParams.set('pageToken',r.nextPageToken);}fail(503,'Roblox 그룹 조회가 완료되지 않았습니다.');}
  async function verifyMember(id){if(!await isMember(id))throw Object.assign(new Error('지정된 Roblox 그룹에 가입되어 있지 않습니다. 가입 승인 후 다시 시도하세요.'),{status:403,authCode:'not_member'});}
  async function checkLinked(p,force=false){if(!p.roblox_user_id||p.role==='owner')return;if(!force&&p.roblox_checked_at&&Date.now()-Date.parse(p.roblox_checked_at)<300000)return;await verifyMember(p.roblox_user_id);await patch('portal_profiles','id=eq.'+q(p.id),{roblox_checked_at:new Date().toISOString()});}
@@ -89,7 +102,7 @@ export async function onRequest({request,env}){
   if(post&&(request.headers.get('Origin')!==url.origin||request.headers.get('X-FAD-Request')!=='1'))fail(403,'허용되지 않은 요청입니다.');
   const upload=path==='documents/upload';let body={};
   if(post&&!upload){if(!request.headers.get('Content-Type')?.startsWith('application/json'))fail(400,'잘못된 요청 형식입니다.');const raw=await request.text();if(raw.length>(path==='intranet'?1500000:65536))fail(413,'요청 크기 제한을 초과했습니다.');try{body=JSON.parse(raw)}catch{fail(400,'잘못된 요청입니다.')}if(!body||typeof body!=='object'||Array.isArray(body))fail(400,'잘못된 요청입니다.');}
-  if(path==='auth/roblox/status'&&!post)return reply({mode:ready?'ready':configured?'pending':'legacy',revision:'33.1'});
+  if(path==='auth/roblox/status'&&!post)return reply({mode:ready?'ready':configured?'pending':'legacy',revision:'1.1',auth_revision:'33.2'});
   if(path==='auth/roblox/start'){const r=await beginRoblox('register');return post?reply({url:r.url},200,{'Set-Cookie':r.cookie}):flowRedirect(r.url,r.cookie);}
   if(path==='auth/roblox/callback'&&!post)return callbackRoblox();
   if(path==='auth/roblox/proof'&&!post){const f=await activeFlow();if(!f||f.stage!=='verified')return reply({verified:false});if(f.mode==='link'){const a=await session();if(!a||a.id!==f.actor)fail(403,'기존 계정으로 로그인한 뒤 다시 연동하세요.');}return reply({verified:true,mode:f.mode,username:f.roblox_username,picture:f.roblox_picture});}
