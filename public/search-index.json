@@ -80,13 +80,13 @@
   {
     "title": "법령정보센터",
     "category": "메뉴",
-    "url": "/intranet.html#v7-law",
+    "url": "/laws.html",
     "body": "알림·소식 · 법률 법령 규정 헌법"
   },
   {
     "title": "통합 일정",
     "category": "메뉴",
-    "url": "/intranet.html#v7-calendar",
+    "url": "/calendar.html",
     "body": "알림·소식"
   },
   {
@@ -458,13 +458,13 @@
   {
     "title": "법령정보센터",
     "category": "업무 메뉴",
-    "url": "/intranet.html#v7-law",
+    "url": "/laws.html",
     "body": "로그인 및 권한 필요"
   },
   {
     "title": "통합 일정",
     "category": "업무 메뉴",
-    "url": "/intranet.html#v7-calendar",
+    "url": "/calendar.html",
     "body": "로그인 및 권한 필요"
   },
   {

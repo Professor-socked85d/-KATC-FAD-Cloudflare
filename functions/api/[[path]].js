@@ -128,10 +128,13 @@ export async function onRequest({request,env}){
   if(!post&&/^gallery\/[0-9a-f-]{36}$/.test(path)){
    const b=await remote('/rest/v1/rpc/katc_public_image',{method:'POST',body:{photo_id:path.split('/')[1]}});if(!b)fail(404,'사진을 찾을 수 없습니다.');return jpeg(b);
   }
+  if(path==='public-services'&&request.method==='GET'){const kind=url.searchParams.get('kind');if(!['law','calendar'].includes(kind))fail(400,'잘못된 요청입니다.');return reply({rows:await rpc('katc_public_services_v116',{p_kind:kind})});}
   const s=await authRequired();authenticatedActor=s.username;requestedAction=typeof body.action==='string'?body.action.slice(0,60).replace(/[^a-z_]/g,''): '';
   if(!post&&/^gallery-private\/[0-9a-f-]{36}$/.test(path)){
    const r=await dispatch(s.id,'gallery_image_private',{id:path.split('/')[1]});return jpeg(r.image);
   }
+  if(path==='law-history'&&post){if(!/^[0-9a-f-]{36}$/i.test(body.id||''))fail(400,'잘못된 요청입니다.');return reply({rows:await rpc('katc_law_history_v116',{actor:s.id,p_id:body.id})});}
+  if(path==='service-management'&&post){if(!['publish','calendar_edit'].includes(body.action)||!body.payload||typeof body.payload!=='object'||Array.isArray(body.payload))fail(400,'잘못된 요청입니다.');return reply({result:await rpc('katc_manage_services_v116',{actor:s.id,action:body.action,payload:body.payload})});}
   if(path==='operations'&&post){
    const actions=['list','quota_list','quota_save','card_list','card_detail','card_link','audit_list','security_set','restore_person','important_list','important_mark','important_read','notifications','notification_read','dashboard','create','review','vote','revise','archive'];
    if(!actions.includes(body.action)||!body.payload||typeof body.payload!=='object'||Array.isArray(body.payload))fail(400,'잘못된 요청입니다.');
