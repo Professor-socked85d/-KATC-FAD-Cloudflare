@@ -3,7 +3,7 @@ async function renderMedalRecipients(c,seq){
  const M=window.KATCMedals;
  const rows=await run('post_list');if(seq!==sequence)return;
  const managed=rows.map(M.parse).filter(Boolean), merged=M.merge(rows);
- c.innerHTML=`<h2>훈장 수훈자 관리</h2><p class="muted">KATC 가상 커뮤니티 수훈자 명부입니다. 저장하면 공개 홈페이지의 해당 훈장 명단에 표시됩니다. 실제 개인정보는 입력하지 마세요.</p><p><a href="/#honors" target="_blank" rel="noopener">공개 수훈자 명부 보기</a></p><div id="medalEditor"></div><label>훈장별 조회<select id="medalFilter">${opts(M.types.map(t=>({id:t[0],name:t[1]})),'전체')}</select></label><div id="medalRows"></div>`;
+ c.innerHTML=`<h2>훈장 수훈자 관리</h2><p class="muted">KATC 수훈자 명부입니다. 저장하면 공개 홈페이지의 해당 훈장 명단에 표시됩니다. 실제 개인정보는 입력하지 마세요.</p><p><a href="/#honors" target="_blank" rel="noopener">공개 수훈자 명부 보기</a></p><div id="medalEditor"></div><label>훈장별 조회<select id="medalFilter">${opts(M.types.map(t=>({id:t[0],name:t[1]})),'전체')}</select></label><div id="medalRows"></div>`;
  const can=Boolean(model.organization);
  function edit(r){if(!can)return;$('#medalEditor').innerHTML=`<form id="medalForm"><h3>${r?'수훈자 수정':'수훈자 추가'}</h3><label>훈장 종류<select name="medal" required>${opts(M.types.map(t=>({id:t[0],name:t[1]})),'선택')}</select></label><label>수훈자 닉네임<input name="nickname" required maxlength="80" pattern="[A-Za-z0-9_.\\-]+" value="${esc(r?.nickname||'')}"></label><label>수훈일 (선택)<input name="date" type="date" value="${esc(r?.date||'')}"></label><label>공적 및 수훈 사유 (선택, 공개)<textarea name="reason" maxlength="1000">${esc(r?.reason||'')}</textarea></label><button type="submit">${r?'수정 저장':'수훈자 등록'}</button>${r?' <button type="button" id="medalCancel">취소</button>':''}</form>`;
  const f=$('#medalForm');f.elements.medal.value=r?.medal||'';

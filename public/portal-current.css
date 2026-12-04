@@ -7,3 +7,30 @@
 .reference-gallery{margin:32px auto 0;max-width:1180px;padding:18px 0;border-top:1px solid #d8ddd7}.reference-gallery h3{margin:0 0 10px}.reference-gallery .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:16px}.reference-gallery .photo-card{border:1px solid #d8ddd7;border-radius:5px;overflow:hidden;background:#fff}.reference-gallery img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.reference-gallery .photo-card div{padding:14px}.reference-gallery a{color:#345743;text-decoration:underline}.reference-gallery .muted{font-size:.9rem;line-height:1.6}
 
 .role-directory dl{display:grid;grid-template-columns:minmax(110px,1fr) 3fr;border-top:1px solid #dce1db;margin:8px 0 20px}.role-directory dt,.role-directory dd{padding:12px;border-bottom:1px solid #dce1db;margin:0;line-height:1.65}.role-directory dt{font-weight:700;background:#f2f5f1}.role-directory h4{margin-top:22px}@media(max-width:550px){.role-directory dl{grid-template-columns:1fr}.role-directory dt{border-bottom:0}.role-directory dd{padding-top:5px}}
+
+/* V1.1.5: anchored mega-menu. Open menus overlay rather than reflow the page. */
+.k9-header{overflow:visible;z-index:200;isolation:isolate}
+@media(min-width:901px){
+ .k9-nav{position:relative;--k115-height:360px;--k115-max:65vh;overflow:visible}
+ .k9-nav.k33-expanded{box-shadow:none;border-bottom:0}
+ .k9-nav.k33-expanded .k9-nav-inner,.k9-nav.k115-closing .k9-nav-inner{align-items:stretch;gap:3px}
+ .k9-nav.k33-expanded .k9-group,.k9-nav.k115-closing .k9-group{display:block;position:relative;min-width:0}
+ .k9-nav.k33-expanded .k9-sub,.k9-nav.k115-closing .k9-sub{position:absolute!important;top:100%;left:0!important;right:auto!important;z-index:2;display:block;width:100%!important;min-width:0!important;max-width:none!important;height:var(--k115-height);max-height:var(--k115-max);min-height:0!important;overflow:auto;overscroll-behavior:contain;box-shadow:none!important;border:0!important;border-top:1px solid #dfe5de!important;border-right:1px solid #e7ebe5!important;border-radius:0!important;padding:10px 8px 18px!important;background:#f9faf8!important;animation:none!important;overflow-wrap:anywhere;clip-path:inset(0 0 100% 0);opacity:0;pointer-events:none;transition:clip-path .28s cubic-bezier(.22,.72,.25,1),opacity .22s ease}
+ .k9-nav.k33-expanded .k9-sub[hidden],.k9-nav.k115-closing .k9-sub[hidden]{display:none!important}
+ .k9-nav.k115-expanded .k9-sub{clip-path:inset(0);opacity:1;pointer-events:auto;animation:k115-slide .28s cubic-bezier(.22,.72,.25,1)!important}
+ .k9-nav.k33-expanded .k9-group:first-child .k9-sub,.k9-nav.k115-closing .k9-group:first-child .k9-sub{border-left:1px solid #e7ebe5!important}
+ .k9-nav.k33-expanded .k9-sub strong,.k9-nav.k115-closing .k9-sub strong{display:none}
+ .k9-nav.k33-expanded .k9-sub a,.k9-nav.k115-closing .k9-sub a{padding:10px 7px;line-height:1.45;white-space:normal;word-break:normal;font-size:13px}
+ .k9-nav::after{content:"";position:absolute;top:100%;left:0;right:0;height:var(--k115-height);z-index:1;background:#f9faf8;border-top:1px solid #dfe5de;box-shadow:0 15px 30px #203d2926;transform:scaleY(0);transform-origin:top;opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.22,.72,.25,1),opacity .22s ease}
+ .k9-nav.k115-expanded::after{transform:scaleY(1);opacity:1;pointer-events:auto}
+ .k9-nav-inner{position:relative;z-index:2}
+ @keyframes k115-slide{from{clip-path:inset(0 0 100% 0);opacity:0}to{clip-path:inset(0);opacity:1}}
+}
+@media(max-width:900px){
+ .k9-header .k9-nav{position:absolute;top:100%;left:0;right:0;z-index:10;max-height:min(70vh,calc(100dvh - 100px));overflow-y:auto;overscroll-behavior:contain;background:#fff;box-shadow:0 14px 28px #203d2926;opacity:0;transform:translateY(-9px);clip-path:inset(0 0 100% 0);pointer-events:none;transition:clip-path .28s cubic-bezier(.22,.72,.25,1),opacity .22s ease,transform .28s cubic-bezier(.22,.72,.25,1)}
+ .k9-header .k9-nav.k9-open{display:block}
+ .k9-header .k9-nav.k9-open.k115-mobile-visible{opacity:1;transform:translateY(0);clip-path:inset(0);pointer-events:auto}
+ .k9-header .k9-sub:not([hidden]){animation:k115-mobile-sub .24s ease-out}
+ @keyframes k115-mobile-sub{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){.k9-header .k9-nav,.k9-header .k9-nav::after,.k9-header .k9-sub{transition:none!important;animation:none!important}}

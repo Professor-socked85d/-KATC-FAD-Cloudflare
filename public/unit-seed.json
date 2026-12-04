@@ -3,264 +3,308 @@
     "code": "hq",
     "name": "육군본부",
     "parent": "mnd",
-    "kind": "unit"
+    "kind": "unit",
+    "introduction": "대한민국 육군본부는 육군의 군정 업무를 총괄하고 인사·교육·군수·전력 발전 등 군 조직의 유지와 발전을 담당하는 본부이다. 참모총장을 중심으로 각 참모 부서가 계획 수립, 업무 조정, 시행 점검을 지원한다."
   },
   {
     "code": "fad",
     "name": "외무부",
     "parent": "hq",
-    "kind": "unit"
+    "kind": "unit",
+    "introduction": "대한민국 외교부의 공개 직무를 참고하여 대외관계, 국제교류, 협력 문서, 의전 및 정책 조정에 관한 업무를 소개한다."
   },
   {
     "code": "mp",
     "name": "군사경찰실",
     "parent": "hq",
-    "kind": "unit"
+    "kind": "unit",
+    "introduction": "대한민국 군사경찰은 군의 질서 유지와 범죄 예방, 법률이 정한 군 관련 범죄 수사 및 군사시설 경비를 담당하는 병과이다. 군사법 절차와 인권 보호 원칙에 따라 직무를 수행한다."
   },
   {
     "code": "3id",
     "name": "제3보병사단",
     "parent": "5corps",
-    "kind": "unit"
+    "kind": "unit",
+    "introduction": "대한민국 육군 제3보병사단은 백골부대로 알려진 보병사단으로, 국가 방위와 지상작전 수행을 위한 전투준비 및 예하 부대 교육훈련을 담당한다."
   },
   {
     "code": "1ab",
     "name": "제1기갑여단",
     "parent": "5corps",
-    "kind": "unit"
+    "kind": "unit",
+    "introduction": "제1기갑여단(전격부대)의 공개된 임무를 참고한다. 중부전선 철의 삼각지대 방위, 기동타격 및 제병협동작전을 주요 임무로 하며, 기갑·기계화보병 교육훈련과 장비 정비, 인원 관리 및 안전교육을 수행한다."
   },
   {
     "code": "hq-inspect",
     "name": "감찰실",
     "parent": "hq",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "감찰 계획, 규정 준수 점검, 고충 및 비위 관련 사실 확인, 시정 권고와 후속 점검을 담당한다."
   },
   {
     "code": "hq-hr",
     "name": "인사참모부",
     "parent": "hq",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "인력 소요·보직·전속·진급 및 인사기록, 복무 지원과 인사 행정의 기준을 관리한다."
   },
   {
     "code": "hq-legal",
     "name": "법무실",
     "parent": "hq",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "법령 해석과 법률 자문, 행정·징계 절차 검토 및 적법절차 교육을 지원한다."
   },
   {
     "code": "swc-707",
     "name": "제707특수임무단",
     "parent": "hq",
-    "kind": "unit"
+    "kind": "unit",
+    "introduction": "대한민국 육군 제707특수임무단은 특수전사령부 예하 특수임무부대로, 법령과 지휘체계에 따른 특수임무 및 대테러 관련 대비태세를 유지한다."
   },
   {
     "code": "swc-707-hr",
     "name": "제707특수임무단 인사과",
     "parent": "swc-707",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "인원 현황과 보직, 교육 이력 및 복무 관련 행정을 관리한다."
   },
   {
     "code": "swc-707-ops",
     "name": "제707특수임무단 작전과",
     "parent": "swc-707",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "공개 가능한 범위에서 임무 준비, 교육훈련 계획 및 평가, 안전관리와 관계 부서 협조를 지원한다."
   },
   {
     "code": "swc-707-alpha",
     "name": "제707특수임무단 알파팀",
     "parent": "swc-707",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "전문 임무에 필요한 팀 단위 교육훈련, 인원 숙련도 관리, 안전점검과 협동 교육을 담당한다."
   },
   {
     "code": "swc-707-bravo",
     "name": "제707특수임무단 브라보팀",
     "parent": "swc-707",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "전문 임무에 필요한 팀 단위 교육훈련, 인원 숙련도 관리, 안전점검과 협동 교육을 담당한다."
   },
   {
     "code": "swc-707-charlie",
     "name": "제707특수임무단 찰리팀",
     "parent": "swc-707",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "전문 임무에 필요한 팀 단위 교육훈련, 인원 숙련도 관리, 안전점검과 협동 교육을 담당한다."
   },
   {
     "code": "fad-command",
     "name": "외무부 수뇌부",
     "parent": "fad",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "대외 교류 계획, 협력 관계 검토, 의전 및 외교 문서 관리 업무를 조정한다."
   },
   {
     "code": "fad-embassy",
     "name": "대사관",
     "parent": "fad-command",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "상대 기관과의 소통, 교류 행사 및 의전, 협력 문서와 활동 기록을 관리한다."
   },
   {
     "code": "mp-1",
     "name": "제1군사경찰대대",
     "parent": "mp",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "군 질서 유지, 안전 교육, 군사시설 보호 관련 교육훈련 및 인원·장비 관리 업무를 담당한다."
   },
   {
     "code": "mp-1-1",
     "name": "제1중대",
     "parent": "mp-1",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "중대 단위의 군 질서·안전 관련 교육, 인원·장비 관리, 복무지도 및 상급부대 보고를 담당한다."
   },
   {
     "code": "mp-1-2",
     "name": "제2중대",
     "parent": "mp-1",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "중대 단위의 군 질서·안전 관련 교육, 인원·장비 관리, 복무지도 및 상급부대 보고를 담당한다."
   },
   {
     "code": "mp-invest",
     "name": "수사과",
     "parent": "mp-invest-central",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "사건 접수, 사실관계 및 자료 검토, 기록 작성과 적법절차 준수에 관한 업무를 담당한다."
   },
   {
     "code": "mp-invest-central",
     "name": "중앙수사대",
     "parent": "mp",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "법령상 군 관련 수사 기능을 참고하여 사건 접수, 기록 관리, 수사 행정 및 관계 부서 간 협조 업무를 조정한다."
   },
   {
     "code": "mp-invest-cyber",
     "name": "사이버 범죄 수사과",
     "parent": "mp-invest-central",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "사이버 관련 신고 접수, 자료 보존과 관계 기관 연계 및 예방 안내를 담당한다."
   },
   {
     "code": "mp-invest-plan",
     "name": "기획과",
     "parent": "mp-invest-central",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "업무 계획 수립, 교육 일정, 실적 분석 및 행정 지원을 담당한다."
   },
   {
     "code": "mp-invest-guide",
     "name": "수사지도과",
     "parent": "mp-invest-central",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "사건 기록 및 업무 절차 점검, 직무 교육, 처리 기준과 개선 사항 안내를 담당한다."
   },
   {
     "code": "mp-special",
     "name": "특수임무대대",
     "parent": "mp",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "군사시설 안전과 전문 임무 관련 교육훈련, 장비 관리 및 협조 업무를 담당한다."
   },
   {
     "code": "mp-special-co1",
     "name": "제1특수임무중대",
     "parent": "mp-special",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "중대 단위의 군 질서·안전 관련 교육, 인원·장비 관리, 복무지도 및 상급부대 보고를 담당한다."
   },
   {
     "code": "mp-special-co2",
     "name": "제2특수임무중대",
     "parent": "mp-special",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "중대 단위의 군 질서·안전 관련 교육, 인원·장비 관리, 복무지도 및 상급부대 보고를 담당한다."
   },
   {
     "code": "mp-hr",
     "name": "인사과",
     "parent": "mp",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "인사기록·보직·복무 현황 및 교육 이력을 관리한다."
   },
   {
     "code": "1ab-19",
     "name": "제19전차대대",
     "parent": "1ab",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "제19전차대대는 제공 자료상 K-1E1 전차 운용 부대이다. 전차부대의 기동 및 화력 운용 교육, 기갑 위협 대응과 제병협동 교육, 승무원 숙련도 평가 및 장비 정비를 담당한다."
   },
   {
     "code": "1ab-19-1",
     "name": "제1중대",
     "parent": "1ab-19",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "전차중대의 승무원 교육, 전차 운용 숙련도 점검, 장비 정비 및 안전관리를 담당한다."
   },
   {
     "code": "1ab-19-2",
     "name": "제2중대",
     "parent": "1ab-19",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "전차중대의 승무원 교육, 전차 운용 숙련도 점검, 장비 정비 및 안전관리를 담당한다."
   },
   {
     "code": "1ab-105",
     "name": "제105기계화보병대대",
     "parent": "1ab",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "제105기계화보병대대는 제공 자료상 K200A1 장갑차 운용 부대이다. 기계화보병의 기동 및 방어 교육, 전차부대와의 협동, 장갑차 운용 숙련도 및 장비 관리 업무를 담당한다."
   },
   {
     "code": "1ab-105-3",
     "name": "제3중대",
     "parent": "1ab-105",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "기계화보병중대의 장갑차·보병 협동 교육, 장병 숙련도 및 장비 안전관리를 담당한다."
   },
   {
     "code": "1ab-105-4",
     "name": "제4중대",
     "parent": "1ab-105",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "기계화보병중대의 장갑차·보병 협동 교육, 장병 숙련도 및 장비 안전관리를 담당한다."
   },
   {
     "code": "3id-18",
     "name": "제18보병여단",
     "parent": "3id",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "보병여단으로서 지상 방위 대비, 예하 대대 교육훈련과 인사·군수·안전관리 업무를 조정한다."
   },
   {
     "code": "3id-18-1",
     "name": "제1백골대대 \"진백골\"",
     "parent": "3id-18",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "보병대대의 교육훈련, 전투준비태세 점검, 예하 중대 관리, 장병 복무 및 안전관리를 담당한다."
   },
   {
     "code": "3id-18-2",
     "name": "제2백골대대 \"아리랑\"",
     "parent": "3id-18",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "보병대대의 교육훈련, 전투준비태세 점검, 예하 중대 관리, 장병 복무 및 안전관리를 담당한다."
   },
   {
     "code": "3id-18-1-hr",
     "name": "인사과",
     "parent": "3id-18-1",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "대대의 인원 현황, 보직 및 전속 기록, 교육 이력과 복무 행정을 담당한다."
   },
   {
     "code": "3id-18-2-hr",
     "name": "인사과",
     "parent": "3id-18-2",
-    "kind": "department"
+    "kind": "department",
+    "introduction": "대대의 인원 현황, 보직 및 전속 기록, 교육 이력과 복무 행정을 담당한다."
   },
   {
     "code": "president",
     "name": "대통령실",
     "kind": "unit",
-    "parent": null
+    "parent": null,
+    "introduction": "대한민국 대통령비서실은 대통령의 직무를 보좌하는 기관으로, 국정 현안 검토와 보고, 정책 조정 지원, 일정 및 대외 소통에 관한 사무를 수행한다. 대통령의 국군통수권과 비서실의 보좌 기능은 구분된다."
   },
   {
     "code": "mnd",
     "name": "국방부",
     "kind": "unit",
-    "parent": "president"
+    "parent": "president",
+    "introduction": "대한민국 국방부는 국가 방위에 관한 정책, 군사 행정, 군 조직과 인력 및 국방 자원의 운영을 총괄하는 중앙행정기관이다. 국방부장관은 법률에 따라 합동참모의장 및 각 군 참모총장을 지휘·감독한다."
   },
   {
     "code": "5corps",
     "name": "제5군단",
     "kind": "unit",
-    "parent": "hq"
+    "parent": "hq",
+    "introduction": "대한민국 육군 제5군단은 군단급 지상부대로, 예하 부대의 작전 대비태세와 교육훈련, 지휘·지원 업무를 조정하는 상급 지휘 제대이다."
   },
   {
     "code": "helpcall",
     "name": "헬프콜센터",
     "kind": "unit",
-    "parent": "mnd"
+    "parent": "mnd",
+    "introduction": "대한민국 국방헬프콜은 장병의 병영생활 고충과 군 관련 신고를 접수하고 상담, 관계 기관 연계 및 후속 지원을 제공하는 소통 창구이다."
   },
   {
     "code": "milcourt",
     "name": "군사법원",
     "kind": "unit",
-    "parent": "mnd"
+    "parent": "mnd",
+    "introduction": "대한민국 군사법원은 헌법과 군사법원법에 따라 설치되어 법률이 정한 군 관련 형사사건을 심리하는 재판기관이다. 재판권은 법령에 의해 정해지며, 재판의 독립성과 피고인의 권리 보장이 중요하다."
   }
 ]
