@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s),kind=document.body.dataset.publicService;if(!kind)return;
-const categories=kind==='law'?{law:'법률',decree:'시행령',rule:'시행규칙',directive:'훈령',guideline:'예규',other:'기타'}:{training:'교육훈련',meeting:'회의',ceremony:'공식행사',deadline:'마감',other:'기타'};
+const categories=kind==='law'?{law:'법률',decree:'시행령',rule:'시행규칙',directive:'훈령',guideline:'예규',other:'기타'}:{training:'교육훈련',meeting:'회의',ceremony:'공식행사',deadline:'마감',court:'재판·심사',other:'기타'};
 const lang=()=>document.documentElement.lang==='en'?'en':'ko';const locale=()=>lang()==='en'?'en-US':'ko-KR';const tz='Asia/Seoul';
 const fmt=(v,options={dateStyle:'medium',timeStyle:'short'})=>v?new Intl.DateTimeFormat(locale(),{timeZone:tz,...options}).format(new Date(v)):'—';
 const dayKey=v=>new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(v));

@@ -1,0 +1,11 @@
+name = "intranet-security-limiter"
+main = "worker.js"
+compatibility_date = "2026-12-04"
+
+[[durable_objects.bindings]]
+name = "SECURITY_LIMITER"
+class_name = "SecurityRateLimiter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SecurityRateLimiter"]
