@@ -175,7 +175,7 @@ export async function onRequest({request,env}){
   if(path==='auth/roblox/proof'&&!post){const f=await activeFlow();if(!f||f.stage!=='verified')return reply({verified:false});if(f.mode==='link'){const a=await session();if(!a||a.id!==f.actor)fail(403,'기존 계정으로 로그인한 뒤 다시 연동하세요.');}return reply({verified:true,mode:f.mode,username:f.roblox_username,picture:f.roblox_picture});}
   if(path==='auth/roblox/link-start'&&post){const a=await authRequired();if(a.role==='owner')fail(403,'최고관리자 복구 계정은 별도로 유지됩니다.');if(a.roblox_user_id)fail(409,'이미 Roblox 계정이 연동되어 있습니다.');const r=await beginRoblox('link',a.id);return reply({url:r.url},200,{'Set-Cookie':r.cookie});}
   if(path==='auth/roblox/link'&&post){const a=await authRequired();if(a.role==='owner'||a.roblox_user_id)fail(403,'연동할 수 없는 계정입니다.');const f=await consumeProof('link',a.id);if((await db('portal_profiles','roblox_user_id=eq.'+q(f.roblox_user_id)+'&limit=1')).length)fail(409,'이미 다른 계정에 연동된 Roblox 계정입니다.');const rows=await patch('portal_profiles','id=eq.'+q(a.id)+'&roblox_user_id=is.null',robloxFields(f));if(!rows?.length)fail(409,'이미 연동되었습니다.');await audit(a.username,'roblox_link').catch(()=>{});return reply({ok:true},200,{'Set-Cookie':flowCookie('',0)});}
-  if(path==='health'&&!post)return reply({ok:true,revision:'1.1.9.2'});
+  if(path==='health'&&!post)return reply({ok:true,revision:'1.1.9.2.1'});
   if(path==='auth/mfa-status'&&!post)return reply({enabled:!!env.KATC_ADMIN_TOTP_SECRET});
   if(path==='personnel-stats'&&!post)return reply(await rpc('katc_v118_stats',{}));
   if(path==='court-public'&&!post)return reply(await rpc('katc_v118_court_public',{}));
@@ -233,7 +233,7 @@ export async function onRequest({request,env}){
    const actions=['list','quota_list','quota_save','card_list','card_detail','card_link','audit_list','security_set','restore_person','important_list','important_mark','important_read','notifications','notification_read','dashboard','create','review','vote','revise','archive'];
    if(!actions.includes(body.action)||!body.payload||typeof body.payload!=='object'||Array.isArray(body.payload))fail(400,'잘못된 요청입니다.');
    if(['dashboard','notifications'].includes(body.action))await rpc('katc_v119_sync_notifications',{p_actor:s.id});
-   return reply({result:await rpc('katc_v7_dispatch',{actor:s.id,action:body.action,payload:body.payload})});
+   return reply({result:body.action==='card_detail'?await rpc('katc_v1192_card_detail',{p_actor:s.id,p_data:body.payload}):await rpc('katc_v7_dispatch',{actor:s.id,action:body.action,payload:body.payload})});
   }
   if(path==='petitions'&&post){
    const actions=['petition_list','petition_create','petition_vote','petition_withdraw','petition_review','petition_audit'];
