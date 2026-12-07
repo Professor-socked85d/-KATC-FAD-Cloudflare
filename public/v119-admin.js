@@ -2,6 +2,11 @@
 const v119Call=async(action,payload={})=>(await api('permission-requests',{action,payload})).result;
 const v119RequestStates={pending:'승인 대기',approved:'승인',rejected:'반려',cancelled:'취소'};
 async function renderV119(page,c,seq){
+ if(page==='v119-log-archives'){
+  if(!model.admin)throw Error('최고관리자 권한이 필요합니다.');
+  c.innerHTML='<h2>인사 로그 압축 보관함</h2><p>30일간 조회되지 않은 인사 변경 이력을 압축 보관합니다. 보안 감사기록은 대상이 아닙니다.</p><div id="logArchiveRows"></div><button id="logArchiveNext" hidden>이전 기록 더 보기</button>';
+  let before=null;const load=async()=>{const d=await api('personnel-log-archives'+(before?'?before='+encodeURIComponent(before):''));if(seq!==sequence)return;const rows=d.rows||[];$('#logArchiveRows').insertAdjacentHTML('beforeend',rows.map(r=>`<article class="entry"><b>${esc(r.created_at)} · ${esc(r.event_count)}건</b><p>${esc(r.first_event||'')} ~ ${esc(r.last_event||'')} · ${esc(r.bytes)} bytes</p><a href="/api/personnel-log-archives/${esc(r.id)}" download>압축 파일 다운로드 (.json.gz)</a></article>`).join('')||'<p>추가 보관 기록 없음</p>');before=rows.at(-1)?.id||before;$('#logArchiveNext').hidden=rows.length<50;};$('#logArchiveNext').onclick=()=>load().catch(e=>msg(e.message));await load();return;
+ }
  if(page==='v119-discharged'){
   const units=model.units.filter(u=>u.personnel);
   c.innerHTML=`<h2>전역자 보관 명부</h2><p class="muted">전역 승인 후 24시간이 지나 일반 인사 시트에서 제외된 기록입니다. 데이터는 삭제하지 않습니다.</p><form id="v119Archive"><label>부대 선택<select name="unit_id" required>${opts(scoped(units),'선택')}</select></label><button>조회</button></form><div id="v119ArchiveRows"></div>`;
