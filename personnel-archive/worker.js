@@ -3,7 +3,7 @@ const enc=new TextEncoder();
 async function rpc(env,fn,body={}){
  const origin=String(env.SUPABASE_URL||'').replace(/\/$/,'');
  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(origin)||!env.SUPABASE_SERVICE_ROLE_KEY)throw Error('Archive configuration missing');
- const k=env.SUPABASE_SERVICE_ROLE_KEY,r=await fetch(origin+'/rest/v1/rpc/'+fn,{method:'POST',redirect:'error',headers:{apikey:k,Authorization:'Bearer '+k,'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(20000)});
+ const k=env.SUPABASE_SERVICE_ROLE_KEY,r=await fetch(origin+'/rest/v1/rpc/'+fn,{method:'POST',redirect:'manual',headers:{apikey:k,Authorization:'Bearer '+k,'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(20000)});
  if(!r.ok)throw Error('Archive RPC '+fn+' HTTP '+r.status);return r.json();
 }
 export async function pack(rows){
