@@ -1,6 +1,26 @@
--- KATC V1.1.9.4: 권한 부여 시 인사 직책 연동
--- katc_v24_apply_legacy 전체 함수 정의를 교체합니다.
--- 조직 권한은 즉시 부여하고, 인사 시트 변경은 기존 인사보고 결재 절차를 거칩니다.
+-- KATC V1.1.9.5: 육군 수뇌부 직책 분리 + 관리자 계정 아이디 변경 지원
+-- 조직 권한은 기존대로 즉시 부여하고, 조직별 직책의 인사 변경은 기존 결재 절차를 거칩니다.
+-- 육군 수뇌부 직책은 전군 공통 권한의 부가 정보로 katc_grants.position_name에 저장합니다.
+
+ALTER TABLE public.katc_grants ADD COLUMN IF NOT EXISTS position_name text;
+
+DO $$
+BEGIN
+ IF NOT EXISTS (
+  SELECT 1 FROM pg_constraint
+  WHERE conrelid='public.katc_grants'::regclass
+    AND conname='katc_grants_position_name_check'
+ ) THEN
+  ALTER TABLE public.katc_grants
+   ADD CONSTRAINT katc_grants_position_name_check
+   CHECK (position_name IS NULL OR (
+    role='army_command' AND position_name IN (
+     '대통령','국무총리','국방부 장관','국방부 차관',
+     '육군참모총장','육군참모차장','육군주임원사'
+    )
+   ));
+ END IF;
+END $$;
 
 CREATE OR REPLACE FUNCTION public.katc_v24_apply_legacy(actor uuid, action text, payload jsonb DEFAULT '{}'::jsonb)
  RETURNS jsonb
@@ -8,7 +28,7 @@ CREATE OR REPLACE FUNCTION public.katc_v24_apply_legacy(actor uuid, action text,
  SECURITY DEFINER
  SET search_path TO 'pg_catalog', 'public'
 AS $function$
-declare p public.portal_profiles%rowtype; r public.katc_personnel%rowtype; u uuid; rid uuid; result jsonb; g_role text; other uuid; postrow public.katc_posts%rowtype; pos public.katc_positions%rowtype; oldunit public.katc_units%rowtype; grantrow public.katc_grants%rowtype; photo public.katc_gallery%rowtype; doc public.katc_workdocs%rowtype; before_person jsonb; ticket public.katc_tickets%rowtype; help_read boolean; help_manage boolean; help_audit boolean; clean jsonb; plan jsonb; target_username text; match_count integer; report_id uuid; report_reason text;
+declare p public.portal_profiles%rowtype; r public.katc_personnel%rowtype; u uuid; rid uuid; result jsonb; g_role text; other uuid; postrow public.katc_posts%rowtype; pos public.katc_positions%rowtype; oldunit public.katc_units%rowtype; grantrow public.katc_grants%rowtype; photo public.katc_gallery%rowtype; doc public.katc_workdocs%rowtype; before_person jsonb; ticket public.katc_tickets%rowtype; help_read boolean; help_manage boolean; help_audit boolean; clean jsonb; plan jsonb; target_username text; match_count integer; report_id uuid; report_reason text; leadership_position text;
 begin
  -- Serialize draft mutations and permission decisions in this RPC.
  perform pg_advisory_xact_lock(734202601);
@@ -25,7 +45,7 @@ begin
  elsif action='positions_list' then
   u=(payload->>'unit_id')::uuid;
   if not (public.katc_allowed(actor,'personnel_read',u) or public.katc_allowed(actor,'positions',u) or public.katc_delegate(actor,'unit_command',u) or public.katc_delegate(actor,'department_command',u) or public.katc_delegate(actor,'personnel',u)) then raise exception 'access denied' using errcode='42501'; end if;
-  return coalesce((select jsonb_agg(to_jsonb(x) order by x.category,x.name) from public.katc_positions x where x.active and (x.unit_id is null or x.unit_id=u or x.unit_id=public.katc_root(u))),'[]'::jsonb);
+  return coalesce((select jsonb_agg(to_jsonb(x) order by x.category,x.name) from public.katc_positions x where x.active and (x.unit_id is null or x.unit_id=u or x.unit_id=public.katc_root(u)) and (coalesce(payload->>'grant_role','')<>'unit_command' or btrim(x.name) not in ('대통령','국무총리','국방부 장관','국방부 차관','육군참모총장','육군참모차장','육군주임원사'))),'[]'::jsonb);
  elsif action='position_add' then
   u=(payload->>'unit_id')::uuid;
   if u is null or public.katc_root(u) is null or not public.katc_allowed(actor,'positions',u) then raise exception 'access denied' using errcode='42501'; end if;
@@ -75,7 +95,7 @@ begin
   return to_jsonb(r);
  elsif action='grant_list' then
   if not (public.katc_allowed(actor,'admin',null) or public.katc_delegate(actor,'help_counselor',null) or exists(select 1 from public.katc_units z where public.katc_delegate(actor,'personnel',z.id))) then raise exception 'access denied' using errcode='42501'; end if;
-  return coalesce((select jsonb_agg(jsonb_build_object('id',g.id,'username',pr.username,'role',g.role,'unit_id',g.unit_id,'descendants',g.descendants,'expires_at',g.expires_at)) from public.katc_grants g join public.portal_profiles pr on pr.id=g.user_id where pr.role<>'owner' and pr.username<>'admin' and public.katc_delegate(actor,g.role,g.unit_id)),'[]'::jsonb);
+  return coalesce((select jsonb_agg(jsonb_build_object('id',g.id,'username',pr.username,'role',g.role,'unit_id',g.unit_id,'position_name',g.position_name,'descendants',g.descendants,'expires_at',g.expires_at)) from public.katc_grants g join public.portal_profiles pr on pr.id=g.user_id where pr.role<>'owner' and pr.username<>'admin' and public.katc_delegate(actor,g.role,g.unit_id)),'[]'::jsonb);
  elsif action in ('grant_add','grant_remove') then
   if action='grant_add' then
    select id into other from public.portal_profiles where username=lower(trim(payload->>'username')) and enabled and role<>'owner' and id<>actor;
@@ -84,11 +104,21 @@ begin
    if not public.katc_delegate(actor,g_role,u) then raise exception 'access denied' using errcode='42501'; end if;
    if nullif(payload->>'expires_at','') is not null and ((payload->>'expires_at')::timestamptz<=clock_timestamp() or (payload->>'expires_at')::timestamptz>clock_timestamp()+interval '90 days') then raise exception 'invalid expiry' using errcode='22023'; end if;
    report_id:=null;
+   leadership_position:=null;
+   if g_role='army_command' then
+    if u is not null then raise exception '육군 수뇌부 권한은 전군 공통 범위로만 부여할 수 있습니다.' using errcode='22023'; end if;
+    leadership_position:=nullif(btrim(payload->>'position_name'),'');
+    if leadership_position is null or leadership_position not in ('대통령','국무총리','국방부 장관','국방부 차관','육군참모총장','육군참모차장','육군주임원사') then raise exception '육군 수뇌부 직책을 선택해야 합니다.' using errcode='22023'; end if;
+    if nullif(payload->>'position_id','') is not null then raise exception '육군 수뇌부 직책은 전용 직책 선택란에서 지정하세요.' using errcode='22023'; end if;
+   elsif nullif(payload->>'position_name','') is not null then
+    raise exception '육군 수뇌부 직책은 육군 수뇌부 권한에만 지정할 수 있습니다.' using errcode='22023';
+   end if;
    -- Unit-scoped grants also submit the selected personnel position through the existing HR approval workflow.
    if u is not null then
     if nullif(payload->>'position_id','') is null then raise exception '직책을 선택해야 합니다.' using errcode='22023'; end if;
     select * into pos from public.katc_positions x where x.id=(payload->>'position_id')::uuid and x.active and (x.unit_id is null or x.unit_id=u or x.unit_id=public.katc_root(u));
     if not found then raise exception '선택한 조직에서 사용할 수 없는 직책입니다.' using errcode='22023'; end if;
+    if g_role='unit_command' and btrim(pos.name) in ('대통령','국무총리','국방부 장관','국방부 차관','육군참모총장','육군참모차장','육군주임원사') then raise exception '해당 직책은 육군 수뇌부 권한에서만 선택할 수 있습니다.' using errcode='22023'; end if;
     select username into target_username from public.portal_profiles where id=other and enabled;
     select count(*) into match_count from public.katc_personnel q where q.unit_id=u and not q.archived and lower(trim(q.nickname))=lower(trim(target_username));
     if match_count>1 then raise exception '동일 조직에 같은 닉네임의 인사기록이 여러 건 있습니다. 인사 시트에서 중복 기록을 먼저 정리하세요.' using errcode='23505'; end if;
@@ -114,7 +144,7 @@ begin
     raise exception '전군·헬프콜 공통 권한에는 인사 직책을 연결할 수 없습니다.' using errcode='22023';
    end if;
    delete from public.katc_grants where user_id=other and role=g_role and unit_id is not distinct from u and expires_at<=clock_timestamp();
-   insert into public.katc_grants(user_id,role,unit_id,descendants,expires_at) values(other,g_role,u,g_role='unit_command',nullif(payload->>'expires_at','')::timestamptz) returning id into rid;
+   insert into public.katc_grants(user_id,role,unit_id,descendants,expires_at,position_name) values(other,g_role,u,g_role='unit_command',nullif(payload->>'expires_at','')::timestamptz,leadership_position) returning id into rid;
   else
    select * into grantrow from public.katc_grants where id=(payload->>'id')::uuid for update;
    if not found or exists(select 1 from public.portal_profiles z where z.id=grantrow.user_id and (z.role='owner' or z.username='admin')) or not public.katc_delegate(actor,grantrow.role,grantrow.unit_id) then raise exception 'access denied' using errcode='42501'; end if;
