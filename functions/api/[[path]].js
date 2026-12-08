@@ -162,7 +162,7 @@ export async function onRequest({request,env}){
   if(post&&(request.headers.get('Origin')!==url.origin||request.headers.get('X-FAD-Request')!=='1'))fail(403,'허용되지 않은 요청입니다.');
   const upload=path==='documents/upload';let body={};
   if(post&&!upload){if(!request.headers.get('Content-Type')?.startsWith('application/json'))fail(400,'잘못된 요청 형식입니다.');const bytes=await readBoundedBody(request,path==='intranet'?1500000:65536);let raw;try{raw=new TextDecoder('utf-8',{fatal:true}).decode(bytes)}catch{fail(400,'잘못된 문자 인코딩입니다.')}try{body=JSON.parse(raw)}catch{fail(400,'잘못된 요청입니다.')}if(!body||typeof body!=='object'||Array.isArray(body))fail(400,'잘못된 요청입니다.');}
-  if(path==='auth/discord/status'&&!post)return reply({mode:discordMode?(discordReady?'ready':'pending'):'legacy',revision:'1.1.9.5.0'});
+  if(path==='auth/discord/status'&&!post)return reply({mode:discordMode?(discordReady?'ready':'pending'):'legacy',revision:'1.1.9.7.0'});
   if(path==='auth/discord/start'&&post){if(!discordMode)fail(403,'Discord 인증 비활성화');const r=await dcBegin(body.mode==='login'?'login':'register');return reply({url:r.url},200,{'Set-Cookie':r.cookie});}
   if(path==='auth/discord/callback'&&!post){if(!discordMode)fail(403,'Discord 인증 비활성화');return dcCallback();}
   if(path==='auth/discord/proof'&&!post){const f=await dcFlow();if(!f||f.stage!=='verified')return reply({verified:false});if(f.mode==='link'){const a=await session();if(!a||a.id!==f.actor)fail(403,'기존 계정으로 다시 로그인하세요.');}return reply({verified:true,mode:f.mode,username:f.roblox_username,login_id:String(f.roblox_username).toLowerCase(),independent:f.independent,provisional_username:null});}
@@ -175,7 +175,7 @@ export async function onRequest({request,env}){
   if(path==='auth/roblox/proof'&&!post){const f=await activeFlow();if(!f||f.stage!=='verified')return reply({verified:false});if(f.mode==='link'){const a=await session();if(!a||a.id!==f.actor)fail(403,'기존 계정으로 로그인한 뒤 다시 연동하세요.');}return reply({verified:true,mode:f.mode,username:f.roblox_username,picture:f.roblox_picture});}
   if(path==='auth/roblox/link-start'&&post){const a=await authRequired();if(a.role==='owner')fail(403,'최고관리자 복구 계정은 별도로 유지됩니다.');if(a.roblox_user_id)fail(409,'이미 Roblox 계정이 연동되어 있습니다.');const r=await beginRoblox('link',a.id);return reply({url:r.url},200,{'Set-Cookie':r.cookie});}
   if(path==='auth/roblox/link'&&post){const a=await authRequired();if(a.role==='owner'||a.roblox_user_id)fail(403,'연동할 수 없는 계정입니다.');const f=await consumeProof('link',a.id);if((await db('portal_profiles','roblox_user_id=eq.'+q(f.roblox_user_id)+'&limit=1')).length)fail(409,'이미 다른 계정에 연동된 Roblox 계정입니다.');const rows=await patch('portal_profiles','id=eq.'+q(a.id)+'&roblox_user_id=is.null',robloxFields(f));if(!rows?.length)fail(409,'이미 연동되었습니다.');await audit(a.username,'roblox_link').catch(()=>{});return reply({ok:true},200,{'Set-Cookie':flowCookie('',0)});}
-  if(path==='health'&&!post)return reply({ok:true,revision:'1.1.9.5.0'});
+  if(path==='health'&&!post)return reply({ok:true,revision:'1.1.9.7.0'});
   if(path==='auth/mfa-status'&&!post)return reply({enabled:!!env.KATC_ADMIN_TOTP_SECRET});
   if(path==='personnel-stats'&&!post)return reply(await rpc('katc_v118_stats',{}));
   if(path==='court-public'&&!post)return reply(await rpc('katc_v118_court_public',{}));
